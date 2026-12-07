@@ -994,6 +994,8 @@ main {
 .video-play-btn {
   width: 76px;
   height: 76px;
+  aspect-ratio: 1 / 1;
+  padding: 0;
   flex-shrink: 0;
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.85);
@@ -1515,6 +1517,8 @@ main {
 .video-modal-close {
   width: 36px;
   height: 36px;
+  aspect-ratio: 1 / 1;
+  padding: 0;
   flex-shrink: 0;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.2);
