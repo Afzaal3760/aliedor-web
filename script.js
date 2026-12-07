@@ -30,6 +30,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const filterButtons = document.querySelectorAll(".filter-pill");
   const portfolioCards = document.querySelectorAll(".portfolio-card");
 
+  const applyPortfolioFilter = (filter) => {
+    portfolioCards.forEach((card) => {
+      const categories = (card.dataset.category || "").split(" ");
+      const matches = categories.includes(filter);
+      card.classList.toggle("is-hidden", !matches);
+    });
+  };
+
+  const initialActiveFilter = document.querySelector(".filter-pill.is-active");
+  if (initialActiveFilter) {
+    applyPortfolioFilter(initialActiveFilter.dataset.filter);
+  }
+
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const filter = button.dataset.filter;
@@ -40,11 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.setAttribute("aria-pressed", String(isActive));
       });
 
-      portfolioCards.forEach((card) => {
-        const categories = (card.dataset.category || "").split(" ");
-        const matches = categories.includes(filter);
-        card.classList.toggle("is-hidden", !matches);
-      });
+      applyPortfolioFilter(filter);
     });
   });
 
@@ -159,5 +168,48 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     revealItems.forEach((el) => revealObserver.observe(el));
+  }
+
+  // Video modal / lightbox
+  const videoModal = document.getElementById("video-modal");
+  const videoModalBackdrop = document.getElementById("video-modal-backdrop");
+  const videoModalClose = document.getElementById("video-modal-close");
+  const showcaseVideo = document.getElementById("showcase-video");
+  const videoTriggers = document.querySelectorAll("[data-video-trigger]");
+
+  if (videoModal && showcaseVideo && videoTriggers.length) {
+    const openVideoModal = () => {
+      videoModal.hidden = false;
+      document.body.style.overflow = "hidden";
+      showcaseVideo.play().catch(() => {});
+    };
+
+    const closeVideoModal = () => {
+      if (videoModal.hidden) return;
+      showcaseVideo.pause();
+      videoModal.hidden = true;
+      document.body.style.overflow = "";
+    };
+
+    videoTriggers.forEach((trigger) => {
+      trigger.addEventListener("click", (event) => {
+        event.preventDefault();
+        openVideoModal();
+      });
+    });
+
+    if (videoModalClose) {
+      videoModalClose.addEventListener("click", closeVideoModal);
+    }
+
+    if (videoModalBackdrop) {
+      videoModalBackdrop.addEventListener("click", closeVideoModal);
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeVideoModal();
+      }
+    });
   }
 });
