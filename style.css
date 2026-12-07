@@ -1361,9 +1361,13 @@ main {
   .process-grid,
   .hospitality-grid,
   .portfolio-grid,
-  .why-grid,
-  .footer-top {
+  .why-grid {
     grid-template-columns: 1fr;
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.25rem;
   }
 
   .video-play-btn {
