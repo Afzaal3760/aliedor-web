@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#" class="logo" aria-label="AlieDor Global Event Management">
@@ -100,6 +101,15 @@
         </div>
       </div>
     </section>
+
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>MICE &bull; EVENTS &bull; TRAVEL &bull; EXPERIENCES &bull; DESTINATIONS &bull;&nbsp;</span>
+        <span>MICE &bull; EVENTS &bull; TRAVEL &bull; EXPERIENCES &bull; DESTINATIONS &bull;&nbsp;</span>
+        <span>MICE &bull; EVENTS &bull; TRAVEL &bull; EXPERIENCES &bull; DESTINATIONS &bull;&nbsp;</span>
+        <span>MICE &bull; EVENTS &bull; TRAVEL &bull; EXPERIENCES &bull; DESTINATIONS &bull;&nbsp;</span>
+      </div>
+    </div>
 
     <section class="stats-strip" aria-label="Company highlights">
       <div class="container">
@@ -657,6 +667,12 @@
       </div>
     </div>
   </div>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
 
   <script src="script.js"></script>
 </body>

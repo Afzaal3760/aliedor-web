@@ -1430,7 +1430,7 @@ main {
 }
 
 .hero-visuals {
-  animation: heroFadeUp 0.6s ease-out 0.12s both;
+  /* Individual image entrance animations defined below */
 }
 
 .reveal-item {
@@ -1450,7 +1450,9 @@ main {
   }
 
   .hero-content,
-  .hero-visuals {
+  .hero-visuals,
+  .visual-main,
+  .visual-secondary {
     animation: none;
   }
 
@@ -1548,4 +1550,221 @@ main {
   height: 100%;
   display: block;
   object-fit: cover;
+}
+
+/* Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background-color: var(--color-primary);
+  z-index: 2001;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* Hero Word-by-Word Reveal */
+.hero-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: heroFadeUp 0.55s ease-out var(--word-delay, 0ms) forwards;
+}
+
+/* Marquee Ticker */
+.marquee-strip {
+  background-color: var(--color-pale-blue);
+  color: var(--color-navy);
+  border-top: 1px solid var(--color-border);
+  overflow: hidden;
+  padding: 0.95rem 0;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-flex;
+  width: max-content;
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* 3D Process Connecting Line */
+.process-track-wrap {
+  position: relative;
+}
+
+.process-line {
+  position: absolute;
+  top: 2.85rem;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.14);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.process-line-fill {
+  width: 0%;
+  height: 100%;
+  background-color: var(--color-primary);
+  transition: width 0.12s ease-out;
+}
+
+.process-grid {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 960px) {
+  .process-line {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .scroll-progress,
+  .process-line-fill {
+    transition: none;
+  }
+}
+
+/* Individual Hero Image Entrance Animations */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInTop {
+  from {
+    opacity: 0;
+    transform: translateY(-32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInBottom {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.visual-main {
+  animation: slideInLeft 0.8s ease-out 0s both;
+}
+
+.visual-stack .visual-secondary:nth-child(1) {
+  animation: slideInTop 0.8s ease-out 0.15s both;
+}
+
+.visual-stack .visual-secondary:nth-child(2) {
+  animation: slideInBottom 0.8s ease-out 0.3s both;
+}
+
+/* Header Shrink + Blur on Scroll */
+.site-header {
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.header-inner {
+  transition: min-height 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(10, 37, 64, 0.08);
+}
+
+.site-header.is-scrolled .header-inner {
+  min-height: 62px;
+}
+
+/* Portfolio Filter Transition */
+.portfolio-card.is-filtering-out {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+/* Back-to-Top Button */
+.back-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1500;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.32);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color var(--transition);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .header-inner,
+  .back-to-top {
+    transition: none;
+  }
 }

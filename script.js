@@ -30,17 +30,39 @@ document.addEventListener("DOMContentLoaded", () => {
   const filterButtons = document.querySelectorAll(".filter-pill");
   const portfolioCards = document.querySelectorAll(".portfolio-card");
 
-  const applyPortfolioFilter = (filter) => {
+  const applyPortfolioFilter = (filter, animate = false) => {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!animate || prefersReduced) {
+      portfolioCards.forEach((card) => {
+        const categories = (card.dataset.category || "").split(" ");
+        const matches = categories.includes(filter);
+        card.classList.toggle("is-hidden", !matches);
+        card.classList.remove("is-filtering-out");
+      });
+      return;
+    }
+
     portfolioCards.forEach((card) => {
-      const categories = (card.dataset.category || "").split(" ");
-      const matches = categories.includes(filter);
-      card.classList.toggle("is-hidden", !matches);
+      card.classList.add("is-filtering-out");
     });
+
+    setTimeout(() => {
+      portfolioCards.forEach((card) => {
+        const categories = (card.dataset.category || "").split(" ");
+        const matches = categories.includes(filter);
+        card.classList.toggle("is-hidden", !matches);
+        if (matches) {
+          requestAnimationFrame(() => {
+            card.classList.remove("is-filtering-out");
+          });
+        }
+      });
+    }, 180);
   };
 
   const initialActiveFilter = document.querySelector(".filter-pill.is-active");
   if (initialActiveFilter) {
-    applyPortfolioFilter(initialActiveFilter.dataset.filter);
+    applyPortfolioFilter(initialActiveFilter.dataset.filter, false);
   }
 
   filterButtons.forEach((button) => {
@@ -53,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.setAttribute("aria-pressed", String(isActive));
       });
 
-      applyPortfolioFilter(filter);
+      applyPortfolioFilter(filter, true);
     });
   });
 
@@ -210,6 +232,122 @@ document.addEventListener("DOMContentLoaded", () => {
       if (event.key === "Escape") {
         closeVideoModal();
       }
+    });
+  }
+
+  // Hero H1 word-by-word reveal
+  const heroTitle = document.getElementById("hero-title");
+  if (heroTitle && !prefersReducedMotion) {
+    let wordIndex = 0;
+    const wrapWords = (node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const parts = node.textContent.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        parts.forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+          } else {
+            const span = document.createElement("span");
+            span.className = "hero-word";
+            span.style.setProperty("--word-delay", `${wordIndex * 90}ms`);
+            span.textContent = part;
+            frag.appendChild(span);
+            wordIndex += 1;
+          }
+        });
+        node.replaceWith(frag);
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        Array.from(node.childNodes).forEach(wrapWords);
+      }
+    };
+    Array.from(heroTitle.childNodes).forEach(wrapWords);
+  }
+
+  // Scroll progress bar, hero parallax, 3D process line, header shrink, and back-to-top
+  const siteHeader = document.getElementById("site-header");
+  const backToTopBtn = document.getElementById("back-to-top");
+  const scrollProgress = document.getElementById("scroll-progress");
+  const heroVisuals = document.querySelector(".hero-visuals");
+  const processSection = document.querySelector(".process-section");
+  const processLineFill = document.getElementById("process-line-fill");
+
+  let scrollTicking = false;
+
+  const updateScrollEffects = () => {
+    scrollTicking = false;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+    if (siteHeader) {
+      siteHeader.classList.toggle("is-scrolled", scrollTop > 24);
+    }
+
+    if (backToTopBtn) {
+      backToTopBtn.classList.toggle("is-visible", scrollTop > 600);
+    }
+
+    if (scrollProgress && docHeight > 0) {
+      const pct = Math.min(Math.max((scrollTop / docHeight) * 100, 0), 100);
+      scrollProgress.style.width = `${pct}%`;
+    }
+
+    if (heroVisuals && !prefersReducedMotion) {
+      const offset = Math.min(scrollTop * 0.08, 40);
+      heroVisuals.style.transform = `translateY(${offset}px)`;
+    }
+
+    if (processSection && processLineFill) {
+      const rect = processSection.getBoundingClientRect();
+      const windowH = window.innerHeight;
+      const total = rect.height + windowH * 0.4;
+      const progressed = windowH * 0.75 - rect.top;
+      const pct = Math.min(Math.max((progressed / total) * 100, 0), 100);
+      processLineFill.style.width = `${pct}%`;
+    }
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateScrollEffects);
+      }
+    },
+    { passive: true }
+  );
+
+  updateScrollEffects();
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? "auto" : "smooth"
+      });
+    });
+  }
+
+  // Subtle 3D card tilt on hover
+  if (!prefersReducedMotion) {
+    const tiltCards = document.querySelectorAll(
+      ".expertise-card, .destination-card, .hospitality-card, .portfolio-card"
+    );
+
+    tiltCards.forEach((card) => {
+      card.addEventListener("mousemove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        const rotateY = (x * 12).toFixed(2);
+        const rotateX = (-y * 12).toFixed(2);
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
     });
   }
 });
