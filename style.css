@@ -1768,3 +1768,52 @@ main {
     transition: none;
   }
 }
+
+@media (max-width: 640px) {
+  .portfolio-filters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+  }
+
+  .filter-pill {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.8125rem;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .social-pills {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.55rem;
+  }
+
+  .social-pill {
+    width: 100%;
+    justify-content: center;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .video-overlay {
+    padding: 1rem 1.25rem;
+    gap: 0.65rem;
+  }
+
+  .video-caption {
+    font-size: 0.7rem;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+    max-width: 100%;
+  }
+
+  .video-play-btn {
+    width: 52px;
+    height: 52px;
+  }
+}
