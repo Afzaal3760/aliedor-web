@@ -350,4 +350,28 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
+
+  // Scrollspy for header navigation links
+  const navLinks = document.querySelectorAll('.nav-list a[href^="#"]');
+  const sections = Array.from(navLinks)
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  if (sections.length) {
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            navLinks.forEach((link) => {
+              link.classList.toggle("is-active", link.getAttribute("href") === id);
+            });
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+
+    sections.forEach((section) => spyObserver.observe(section));
+  }
 });

@@ -1817,3 +1817,116 @@ main {
     height: 52px;
   }
 }
+
+/* Nav Link Animated Underline & Scrollspy */
+.nav-list a {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-list a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.nav-list a:hover,
+.nav-list a.is-active {
+  color: var(--color-primary);
+}
+
+.nav-list a:hover::after,
+.nav-list a.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Primary Button Subtle Shine Sweep (No Gradients) */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 55%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.16);
+  transform: skewX(-20deg);
+  transition: left 0.45s ease;
+  pointer-events: none;
+}
+
+.btn-primary:hover::before {
+  left: 140%;
+}
+
+/* Card Image Soft Hover Overlay */
+.hospitality-image,
+.portfolio-image {
+  position: relative;
+}
+
+.hospitality-image::after,
+.portfolio-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(10, 37, 64, 0.14);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.hospitality-card:hover .hospitality-image::after,
+.portfolio-card:hover .portfolio-image::after {
+  opacity: 1;
+}
+
+/* Hero "Extraordinary" Animated Underline */
+.hero-title .text-primary {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-title .text-primary::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 3px;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: underlineDraw 0.6s ease-out 0.45s forwards;
+}
+
+@keyframes underlineDraw {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-list a::after,
+  .btn-primary::before,
+  .hospitality-image::after,
+  .portfolio-image::after {
+    transition: none;
+  }
+
+  .hero-title .text-primary::after {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
